@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="fr" dir="ltr">
 <head>
     <meta charset="UTF-8">
@@ -6,47 +6,27 @@
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' data: blob: https://*.supabase.co wss://*.supabase.co https://api.mymemory.translated.net https://api.aladhan.com https://api.open-meteo.com; object-src 'none'; base-uri 'self'; form-action 'self'">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <script>if (window.top !== window.self) { try { window.top.location = window.self.location; } catch (e) { document.documentElement.style.display = "none"; } }</script>
-    <title>NadorService</title>
+    <title>NadorPro</title>
     <script>window.__invite = null; addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); window.__invite = e; document.dispatchEvent(new Event("invite-prete")); });</script>
     <link rel="stylesheet" href="styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800&family=Cormorant+Garamond:ital,wght@1,600;1,700&family=Poppins:wght@500;600&display=swap" rel="stylesheet">
     <link rel="manifest" href="manifest.webmanifest">
-    <meta name="theme-color" content="#0e5a74">
+    <meta name="theme-color" content="#ffffff">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-title" content="NadorService">
+    <meta name="apple-mobile-web-app-title" content="NadorPro">
     <link rel="apple-touch-icon" href="icon-192.png">
 </head>
-<body>
+<body class="app-mobile">
 
-    <!-- 1. BARRE SUPÉRIEURE : TRADUCTION, STATS & AUTHENTIFICATION -->
-
-    <!-- 2. EN-TÊTE PRINCIPAL -->
+    <!-- 1. EN-TÊTE : menu ☰ (gauche), marque centrée, langues 🌐 (droite) -->
     <header class="main-header">
-        <div class="header-container">
-            <div class="logo-container">
-                <div class="title-row">
-                    <img class="brand-logo" src="logo-nador.png" alt="" width="84" height="84">
-                    <h1 class="brand-title">
-                        <span class="brand-primary">Nador</span><span class="brand-accent">Service</span>
-                    </h1>
-                </div>
-                <p class="brand-tagline" data-i18n="tagline">Votre portail des services, annonces, publicités et opportunités à Nador et sa région</p>
-            </div>
-        </div>
-
-        <!-- Bande d'actions -->
-    </header>
-
-    <!-- BANDE : MENU + LANGUES À GAUCHE / ACTIONS À DROITE (une seule ligne, défilement horizontal si l'écran est étroit) -->
-    <div class="nouvelle-bande">
-        <div class="bande-gauche">
-            <!-- Menu -->
+        <div class="header-outils">
             <div class="menu-site-wrap" id="menu-site-wrap">
                 <button type="button" class="btn-menu" id="btn-menu" aria-haspopup="true" aria-expanded="false" aria-controls="menu-site" aria-label="Menu" title="Menu">
-                    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+                    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
                 </button>
                 <div class="menu-site" id="menu-site" role="menu" hidden>
                     <button type="button" role="menuitem" class="menu-item" id="btn-infos" data-i18n="btn_infos">ℹ️ Infos pratiques</button>
@@ -57,37 +37,37 @@
                 </div>
             </div>
 
-            <!-- Langues -->
             <div class="lang-bar" id="lang-bar">
-                <button type="button" class="lang-globe" id="lang-globe" aria-haspopup="true" aria-expanded="false" title="Langue / Language / اللغة">🌐</button>
+                <button type="button" class="lang-globe" id="lang-globe" aria-haspopup="true" aria-expanded="false" title="Langue / Language / اللغة / Idioma">🌐</button>
                 <div class="lang-abbr">
                     <button type="button" data-lang="fr" onclick="changerLangue('fr')">Fr</button>
                     <button type="button" data-lang="en" onclick="changerLangue('en')">En</button>
                     <button type="button" data-lang="ar" onclick="changerLangue('ar')">Ar</button>
+                    <button type="button" data-lang="es" onclick="changerLangue('es')">Es</button>
                 </div>
                 <div class="lang-menu" id="lang-menu" role="menu" hidden>
                     <button type="button" role="menuitem" data-lang="fr" onclick="changerLangue('fr')">Français</button>
                     <button type="button" role="menuitem" data-lang="en" onclick="changerLangue('en')">English</button>
                     <button type="button" role="menuitem" data-lang="ar" onclick="changerLangue('ar')">العربية</button>
+                    <button type="button" role="menuitem" data-lang="es" onclick="changerLangue('es')">Español</button>
                 </div>
             </div>
         </div>
 
-        <!-- Actions à droite -->
-        <div class="actions-bar">
-            <button type="button" id="btn-rechercher" aria-label="Rechercher" title="Rechercher" aria-controls="recherche-bar" aria-expanded="false">
-                <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5L21 21" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
-            </button>
-            <button id="btn-demander" data-i18n="btn_demander" type="button">🙋 Demander un service</button>
-            <button id="btn-ouvrir-depot" data-i18n="btn_publier_top" onclick="ouvrirDepot()">➕ Publier</button>
-            <button id="btn-login-user" data-i18n="btn_login" onclick="ouvrirModalUser()">👤 Se Connecter</button>
-            <span class="visiteurs">👥 <span id="txt-visites">Visiteurs : 0</span></span>
-            <!-- Visible UNIQUEMENT par l'admin connecté -->
-            <button id="btn-admin-panel" data-i18n="btn_admin" style="display:none;" onclick="ouvrirMenuAdmin()">🔑 Admin</button>
-            <span id="label-user-connecte"></span>
-            <button id="btn-logout" data-i18n="btn_logout" style="display:none;" onclick="deconnexion()">Déconnexion</button>
+        <div class="header-container">
+            <div class="logo-container">
+                <div class="title-row">
+                    <img class="brand-logo" src="logo-nador.png" alt="" width="84" height="84">
+                    <div class="brand-bloc">
+                        <h1 class="brand-title">
+                            <span class="brand-primary">Nador</span><span class="brand-accent">Pro</span>
+                        </h1>
+                        <p class="brand-tagline" data-i18n="tagline">Services professionnels à Nador</p>
+                    </div>
+                </div>
+            </div>
         </div>
-    </div>
+    </header>
 
     <!-- PAGE DE DÉTAIL PLEIN ÉCRAN (annonce ou flash) : l'en-tête du site reste visible -->
     <section id="page-detail" class="page-detail" hidden>
@@ -103,31 +83,41 @@
 
     <!-- 3. BANDE FLASH ROULANTE -->
     <section class="flash-section">
-        <div class="flash-label"><img class="flash-logo" src="logo-nador.png" alt="" width="28" height="28"><span class="flash-mot">Flash</span></div>
+        <div class="flash-label">
+            <svg class="flash-bolt" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M23 3 9 22h9l-3 15 16-20h-9z" fill="#2cc4e6" stroke="#8fe3f5" stroke-width="1.6" stroke-linejoin="round"/><path d="M31 5l2-3M36 12l3-1M6 11l-3-1" stroke="#8fe3f5" stroke-width="2" stroke-linecap="round"/></svg>
+            <span class="flash-mot">Flash</span>
+        </div>
         <div class="marquee-container">
             <div class="marquee-content" id="bande-flash"></div>
         </div>
         <button id="btn-gerer-flash" style="display:none;" onclick="ouvrirGestionFlash()">⚙️ Gérer Flash</button>
+        <button type="button" class="flash-chevron" id="flash-chevron" aria-label="Flash" title="Flash"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </section>
 
-    <!-- 4. BANDE DES CATÉGORIES (Placée juste en dessous de la bande flash)-->
-    <nav class="categories-bar" aria-label="Catégories">
-        <div class="categories-container">
-            <button type="button" class="categorie-btn active" data-categorie="toutes" aria-pressed="true">Toutes</button>
-            <button type="button" class="categorie-btn" data-categorie="Services" aria-pressed="false">Services</button>
-            <button type="button" class="categorie-btn" data-categorie="Logement" aria-pressed="false">Logement</button>
-            <button type="button" class="categorie-btn" data-categorie="Formation" aria-pressed="false">Formation</button>
-            <button type="button" class="categorie-btn" data-categorie="Commerce" aria-pressed="false">Commerce</button>
-            <button type="button" class="categorie-btn" data-categorie="Autres" aria-pressed="false">Autres</button>
-        </div>
-    </nav>
-
-    <!-- BARRE DE RECHERCHE (s'ouvre avec le bouton Rechercher) -->
-    <div class="recherche-bar" id="recherche-bar" hidden>
-        <div class="recherche-container">
-            <input type="search" id="champ-recherche" placeholder="Rechercher une annonce (titre, description, ville, catégorie)..." autocomplete="off" aria-label="Rechercher une annonce">
+    <!-- 4. RECHERCHE + PUBLIER -->
+    <div class="ligne-recherche">
+        <div class="champ-recherche-wrap">
+            <svg class="ico-loupe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            <input type="search" id="champ-recherche" placeholder="Rechercher une annonce, un service..." autocomplete="off" aria-label="Rechercher une annonce">
             <button type="button" id="btn-effacer-recherche" style="display:none;" aria-label="Effacer la recherche">&times;</button>
+            <button type="button" id="btn-rechercher" aria-label="Filtres" title="Filtres" aria-controls="recherche-bar" aria-expanded="false">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="15" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="9" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>
+            </button>
         </div>
+        <button type="button" id="btn-ouvrir-depot" data-i18n="btn_publier_top" onclick="ouvrirDepot()">➕ Publier</button>
+    </div>
+
+    <!-- Filtres avancés (catégorie, ville, quartier…) : s'ouvrent avec le bouton de filtres du champ de recherche -->
+    <div class="recherche-bar" id="recherche-bar" hidden></div>
+
+    <!-- LIGNE DES CATÉGORIES : pastilles ; chacune déploie dessous une bande avec ses sous-catégories -->
+    <nav class="cat-dock" id="cat-dock" aria-label="Catégories">
+        <div class="cat-rang" id="cat-rang"></div>
+        <button type="button" class="cat-puce" id="cat-puce" hidden><span class="cat-puce-txt"></span><span class="cat-puce-x" aria-hidden="true">&times;</span></button>
+    </nav>
+    <div class="cat-zone" id="cat-zone" hidden>
+        <div class="cat-voile" id="cat-voile"></div>
+        <div class="cat-feuilles" id="cat-feuilles"></div>
     </div>
 
     <!-- 5. CONTENU PRINCIPAL DU SITE -->
@@ -168,18 +158,25 @@
         <div class="modal-content">
             <span class="close-btn" onclick="fermerModal('modal-user')">&times;</span>
             <h3 id="titre-user-modal">Connexion Annonceur</h3>
-            <form id="form-user-auth">
+            <form id="form-user-auth" novalidate>
                 <div class="form-group" id="grp-user-nom" style="display:none;">
                     <label>Nom complet</label>
-                    <input type="text" id="u-nom">
+                    <input type="text" id="u-nom" autocomplete="name">
                 </div>
-                <div class="form-group">
-                    <label>Email</label>
-                    <input type="email" id="u-email" required>
+                <div id="grp-user-identifiants">
+                    <div class="form-group">
+                        <label>Email ou numéro de téléphone</label>
+                        <input type="text" id="u-email" autocomplete="username" inputmode="email" placeholder="nom@exemple.com ou 06 12 34 56 78" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Mot de passe</label>
+                        <input type="password" id="u-mdp" autocomplete="current-password" required>
+                    </div>
                 </div>
-                <div class="form-group">
-                    <label>Mot de passe</label>
-                    <input type="password" id="u-mdp" required>
+                <div class="form-group" id="grp-user-code" style="display:none;">
+                    <p class="petit-info" id="txt-user-code"></p>
+                    <input type="text" id="u-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••" style="letter-spacing:.5em; text-align:center; font-size:1.4em;">
+                    <p style="margin-top:8px; cursor:pointer; color:blue;" id="btn-renvoyer-code" onclick="renvoyerCodeUser()">Renvoyer le code</p>
                 </div>
                 <button type="submit" class="btn" id="btn-valider-user">Se connecter</button>
             </form>
@@ -249,7 +246,8 @@
                     </div>
                     <div class="form-group" id="grp-souscat" hidden>
                         <label data-i18n="lbl_souscat">Sous-catégorie (facultatif)</label>
-                        <select id="dep-souscat"></select>
+                        <select id="dep-souscat" hidden></select>
+                        <div id="dep-souscat-multi" class="souscat-multi"></div>
                     </div>
                     <div id="dep-champs-dyn" class="dyn-grille"></div>
                     <div class="form-group">
@@ -335,9 +333,20 @@
             <span class="close-btn" onclick="fermerModal('modal-admin-menu')">&times;</span>
             <h3>🔑 Espace administrateur</h3>
             <div class="contact-actions">
+                <button type="button" class="btn" id="btn-moderation" onclick="fermerModal('modal-admin-menu'); ouvrirModeration();">✅ Annonces à valider</button>
                 <button type="button" class="btn" onclick="fermerModal('modal-admin-menu'); ouvrirGestionFlash();">⚡ Gérer la bande Flash</button>
                 <button type="button" class="btn" onclick="fermerModal('modal-admin-menu'); ouvrirModalInfos();">ℹ️ Mettre à jour trains et pharmacies de garde</button>
+                <button type="button" class="btn" style="background:#dc2626;" onclick="fermerModal('modal-admin-menu'); deconnexion();">🚪 Se déconnecter</button>
             </div>
+        </div>
+    </dialog>
+
+    <!-- Validation des annonces avant publication (admin) -->
+    <dialog id="modal-moderation">
+        <div class="modal-content">
+            <span class="close-btn" onclick="fermerModal('modal-moderation')">&times;</span>
+            <h3>✅ Annonces à valider</h3>
+            <div id="liste-moderation"></div>
         </div>
     </dialog>
 
@@ -378,7 +387,44 @@
         </div>
     </dialog>
 
-    <footer class="pied"><span>NadorService</span></footer>
+    <!-- Profil : connexion, déconnexion, espace admin, visiteurs -->
+    <dialog id="modal-profil">
+        <div class="modal-content profil">
+            <span class="close-btn" onclick="fermerModal('modal-profil')">&times;</span>
+            <h3 data-i18n="nav_profil">Profil</h3>
+            <div class="profil-carte">
+                <span id="label-user-connecte"></span>
+                <button type="button" id="btn-login-user" data-i18n="btn_login" onclick="fermerModal('modal-profil'); ouvrirModalUser(false)">👤 Se Connecter</button>
+                <button type="button" id="btn-signup-user" data-i18n="btn_signup" onclick="fermerModal('modal-profil'); ouvrirModalUser(true)">📝 S'inscrire</button>
+                <!-- Visible UNIQUEMENT par l'admin connecté -->
+                <button type="button" id="btn-admin-panel" data-i18n="btn_admin" style="display:none;" onclick="fermerModal('modal-profil'); ouvrirMenuAdmin()">🔑 Admin</button>
+                <button type="button" id="btn-logout" data-i18n="btn_logout" style="display:none;" onclick="fermerModal('modal-profil'); deconnexion()">Déconnexion</button>
+            </div>
+            <p class="profil-visites">👥 <span id="txt-visites">Visiteurs : 0</span></p>
+        </div>
+    </dialog>
+
+    <!-- NAVIGATION DU BAS -->
+    <nav class="nav-bas" id="nav-bas" aria-label="Navigation">
+        <button type="button" class="nav-item actif" data-nav="accueil" aria-current="page">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.2 12 4l8.5 7.2V19a1.5 1.5 0 0 1-1.5 1.5h-3.5v-5.2h-7v5.2H5A1.5 1.5 0 0 1 3.5 19z" stroke-linejoin="round"/></svg>
+            <span data-i18n="nav_accueil">Accueil</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="favoris">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.7a4.3 4.3 0 0 1 7.5 2.6c0 5.6-7.5 10.2-7.5 10.2z" stroke-linejoin="round"/></svg>
+            <span data-i18n="nav_favoris">Favoris</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="messages">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h14A1.5 1.5 0 0 1 20.5 6v9A1.5 1.5 0 0 1 19 16.5h-7L7.5 20.5v-4H5A1.5 1.5 0 0 1 3.5 15V6A1.5 1.5 0 0 1 5 4.5z" stroke-linejoin="round"/><circle cx="8.5" cy="10.5" r=".9" fill="currentColor" stroke="none"/><circle cx="12" cy="10.5" r=".9" fill="currentColor" stroke="none"/><circle cx="15.5" cy="10.5" r=".9" fill="currentColor" stroke="none"/></svg>
+            <span data-i18n="nav_messages">Messages</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="profil">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.6-3.6 3.5-5.6 7.2-5.6s6.6 2 7.2 5.6" stroke-linecap="round"/></svg>
+            <span data-i18n="nav_profil">Profil</span>
+        </button>
+    </nav>
+
+    <footer class="pied"><span>NadorPro</span></footer>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
     <script src="app.js"></script>
