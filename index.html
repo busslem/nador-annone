@@ -29,11 +29,13 @@
                     <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
                 </button>
                 <div class="menu-site" id="menu-site" role="menu" hidden>
+                    <button type="button" role="menuitem" class="menu-item" id="btn-profil" data-i18n="btn_creer_profil" onclick="ouvrirProfil()">👤 Créer profil</button>
                     <button type="button" role="menuitem" class="menu-item" id="btn-infos" data-i18n="btn_infos">ℹ️ Infos pratiques</button>
                     <button type="button" role="menuitem" class="menu-item" id="btn-installer" hidden data-i18n="btn_installer">📲 Installer l'application</button>
                     <button type="button" role="menuitem" class="menu-item" id="btn-apropos" data-i18n="btn_apropos">🏙️ Qui sommes-nous</button>
                     <button type="button" role="menuitem" class="menu-item" id="btn-contact" data-i18n="btn_contact" onclick="ouvrirContact()">✉️ Nous contacter</button>
                     <button type="button" role="menuitem" class="menu-item" id="btn-legal" data-i18n="btn_legal">⚖️ Confidentialité</button>
+                    <button type="button" role="menuitem" class="menu-item menu-deconnexion" id="btn-logout-menu" data-i18n="btn_logout" onclick="deconnexion()" hidden>🚪 Déconnexion</button>
                 </div>
             </div>
 
@@ -404,25 +406,6 @@
         </div>
     </dialog>
 
-    <!-- NAVIGATION DU BAS -->
-    <nav class="nav-bas" id="nav-bas" aria-label="Navigation">
-        <button type="button" class="nav-item actif" data-nav="accueil" aria-current="page">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.2 12 4l8.5 7.2V19a1.5 1.5 0 0 1-1.5 1.5h-3.5v-5.2h-7v5.2H5A1.5 1.5 0 0 1 3.5 19z" stroke-linejoin="round"/></svg>
-            <span data-i18n="nav_accueil">Accueil</span>
-        </button>
-        <button type="button" class="nav-item" data-nav="favoris">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.7a4.3 4.3 0 0 1 7.5 2.6c0 5.6-7.5 10.2-7.5 10.2z" stroke-linejoin="round"/></svg>
-            <span data-i18n="nav_favoris">Favoris</span>
-        </button>
-        <button type="button" class="nav-item" data-nav="messages">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h14A1.5 1.5 0 0 1 20.5 6v9A1.5 1.5 0 0 1 19 16.5h-7L7.5 20.5v-4H5A1.5 1.5 0 0 1 3.5 15V6A1.5 1.5 0 0 1 5 4.5z" stroke-linejoin="round"/><circle cx="8.5" cy="10.5" r=".9" fill="currentColor" stroke="none"/><circle cx="12" cy="10.5" r=".9" fill="currentColor" stroke="none"/><circle cx="15.5" cy="10.5" r=".9" fill="currentColor" stroke="none"/></svg>
-            <span data-i18n="nav_messages">Messages</span>
-        </button>
-        <button type="button" class="nav-item" data-nav="profil">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.6-3.6 3.5-5.6 7.2-5.6s6.6 2 7.2 5.6" stroke-linecap="round"/></svg>
-            <span data-i18n="nav_profil">Profil</span>
-        </button>
-    </nav>
 
     <footer class="pied"><span>NadorPro</span></footer>
 

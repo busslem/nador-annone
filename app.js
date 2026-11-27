@@ -589,11 +589,25 @@ function majUI() {
     $("btn-logout").style.display = co ? "inline-block" : "none";
     $("btn-gerer-flash").style.display = estAdmin ? "inline-block" : "none";
     $("label-user-connecte").textContent = co ? `${estAdmin ? "👑 " : ""}${t("bonjour")}, ${utilisateurConnecte.nom} ${estAdmin ? "(Admin)" : ""}` : "";
+    majMenuProfil();
     afficherFlashs();
     afficherAnnonces();
     majModeration();
     if (typeof majNav === "function") majNav();
     if (categorieActive === "infos pratiques") afficherInfosPratiques();
+}
+
+function ouvrirProfil() {
+    if (typeof detailOuvert !== "undefined" && detailOuvert) fermerPageDetail();
+    $("modal-profil").showModal();
+}
+ajoutTrad("btn_creer_profil", "👤 Créer profil", "👤 Create profile", "👤 إنشاء ملف شخصي", "👤 Crear perfil");
+ajoutTrad("btn_mon_profil", "👤 Mon profil", "👤 My profile", "👤 ملفي الشخصي", "👤 Mi perfil");
+function majMenuProfil() {
+    const co = !!utilisateurConnecte, p = $("btn-profil"), h = document.querySelector("#modal-profil h3");
+    const cle = co ? "btn_mon_profil" : "btn_creer_profil";
+    [p, h].forEach(el => { if (el) { el.dataset.i18n = cle; el.textContent = t(cle); } });
+    $("btn-logout-menu").hidden = !co;
 }
 
 function ouvrirMenuAdmin() { if (estAdmin) { $("modal-admin-menu").showModal(); majModeration(); } }
@@ -1008,6 +1022,8 @@ function nomGroupeAnnonce(a) {
     const sous = norm(a.sousCategorie), ancienne = norm(a.categorie);
     const nomDe = cle => GROUPES.find(x => x.cle === cle).nom.fr;
     if (sous && SOUS_GROUPE[sous]) return SOUS_GROUPE[sous].nom.fr;
+    const autreSous = sousListe(a).map(norm).find(x => SOUS_GROUPE[x]);
+    if (autreSous) return SOUS_GROUPE[autreSous].nom.fr;
     if (ancienne === "vehicules") return nomDe(CLE_LOG);
     if (ancienne === "commerce") return nomDe(CLE_PROD);
     if (ancienne === "services" && !SOUS_EMPLOI.includes(sous)) return nomDe(CLE_ART);
@@ -1340,16 +1356,14 @@ function carteAnnonce(a) {
 
         carte.innerHTML = `
             ${a.premium ? '<span class="badge-premium">⭐ PREMIUM</span>' : ""}
-            <button type="button" class="btn-coeur${estFavori(a.id) ? " on" : ""}" onclick="basculerFavori('${esc(a.id)}')" aria-pressed="${estFavori(a.id)}" aria-label="${esc(t(estFavori(a.id) ? "fav_retirer" : "fav_ajouter"))}" title="${esc(t(estFavori(a.id) ? "fav_retirer" : "fav_ajouter"))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.7a4.3 4.3 0 0 1 7.5 2.6c0 5.6-7.5 10.2-7.5 10.2z" stroke-linejoin="round"/></svg></button>
             <div class="carrousel-container" id="car-${esc(a.id)}" onclick="clicImageAnnonce(event, ${id})">
                 ${mediaHTML(a.medias[0], a.id)}
+                <span class="photo-cat">${esc(libSousAnnonce(a, cleCategorie(a.categorie), true) || nomCategorie(a.categorie))}</span>
                 ${n > 1 ? `<button class="nav-arrow left" onclick="event.stopPropagation();changerMedia(${id},-1)">‹</button><button class="nav-arrow right" onclick="event.stopPropagation();changerMedia(${id},1)">›</button>` : ""}
             </div>
             <div class="annonce-body">
                 ${badgeStatut(a)}
-                <span class="annonce-cat">${esc(nomCategorie(a.categorie))}${libSousAnnonce(a, cleCategorie(a.categorie), true) ? " › " + esc(libSousAnnonce(a, cleCategorie(a.categorie), true)) : ""}</span>
                 <h3 data-aid="${esc(a.id)}" data-trad="titre">${esc(a.titre)}</h3>
-                <div class="annonce-prix">${esc(formatPrix(a.prix))}</div>
                 <div class="annonce-meta"><span>📍 ${esc(a.ville)}</span><span>👁️ ${a.vues} ${t("vues")}</span></div>
                 <p style="font-size:14px;color:#475569;margin-bottom:15px;" data-aid="${esc(a.id)}" data-trad="extrait"${desc.length > 100 ? ' data-suffix="..."' : ""}>${esc(desc.substring(0, 100))}${desc.length > 100 ? "..." : ""}</p>
                 <div class="annonce-actions">
@@ -3730,3 +3744,15 @@ filtrerParCategorie = l => modeFavoris ? l.filter(a => estFavori(a.id)) : _filtr
     }
     majNav();
 })();
+
+/* Photos dynamiques : les annonces à plusieurs photos les font défiler seules quand elles sont à l'écran */
+setInterval(() => {
+    if (document.hidden || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (document.querySelector("dialog[open]") || document.body.classList.contains("mode-detail")) return;
+    document.querySelectorAll("#grille-annonces .carte-annonce .carrousel-container").forEach(c => {
+        const r = c.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > innerHeight || r.right < 0 || r.left > innerWidth || c.matches(":hover") || c.querySelector("video")) return;
+        const id = c.id.slice(4), a = trouver(id);
+        if (a && a.medias.length > 1 && a.medias.every(m => m.type !== "video")) changerMedia(id, 1);
+    });
+}, 4000);

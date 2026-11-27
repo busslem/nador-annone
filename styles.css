@@ -2336,3 +2336,87 @@ html[dir="rtl"] .cat-feuilles .cat-pied { margin-inline-end: 0; margin-inline-st
 .moderation-medias img, .moderation-medias video { width: 96px; height: 96px; object-fit: cover; border-radius: 8px; }
 .moderation-item .btn-valider { background: #15803d !important; }
 .moderation-item .btn-refuser { background: #dc2626 !important; }
+
+/* ==================================================================
+   AJUSTEMENTS téléphone, tablette et PC
+   ================================================================== */
+/* 1. Langue : globe et abréviation sur la même ligne, au niveau du bouton menu */
+body.app-mobile .header-outils { align-items: center; }
+body.app-mobile .lang-bar { flex-direction: row-reverse; align-items: center; gap: 4px; height: 38px; padding: 0 4px 0 6px; border-radius: 19px; background: var(--champ); }
+body.app-mobile .lang-bar .lang-globe { width: 30px; height: 30px; font-size: 18px; background: transparent; }
+body.app-mobile .lang-bar .lang-abbr button.actif { height: 22px; font-size: 11px; }
+
+/* 2. Bande Flash : toute la largeur, symbole et mot compacts */
+body.app-mobile .flash-section { width: 100%; max-width: none; height: 48px; margin: 4px 0 6px; border-radius: 0; }
+body.app-mobile .flash-label { gap: 3px; padding: 0 4px 0 8px; font-size: 13px; }
+body.app-mobile .flash-bolt { width: 18px; height: 18px; }
+body.app-mobile .flash-mot { font-size: 13px; }
+
+/* 3. Recherche et Publier : moins hauts, rapprochés de la bande Flash */
+body.app-mobile .ligne-recherche { gap: 8px; margin-bottom: 8px; width: calc(100% - 24px); }
+body.app-mobile .champ-recherche-wrap { height: 38px; padding-inline: 12px 3px; gap: 7px; }
+body.app-mobile .ico-loupe { width: 18px; height: 18px; }
+body.app-mobile #btn-rechercher { width: 32px; height: 32px; min-height: 0; }
+body.app-mobile #btn-ouvrir-depot { height: 38px; min-height: 0; padding: 0 13px 0 9px; gap: 6px; font-size: 14px; }
+body.app-mobile #btn-ouvrir-depot::before { width: 20px; height: 20px; }
+
+/* 4. Catégories : toutes visibles, centrées, flèche en bas à droite */
+body.app-mobile .cat-dock { flex-direction: column; align-items: center; gap: 6px; padding: 2px 12px 10px; overflow: visible; }
+body.app-mobile .cat-rang { display: grid; grid-template-columns: minmax(0, .7fr) repeat(3, minmax(0, 1fr)); gap: 6px; width: min(100%, 760px); margin: 0 auto; }
+body.app-mobile .cat-rang .cat-poignee { position: relative; width: 100%; height: auto; min-height: 56px; padding: 6px 4px 15px; border-radius: 14px; white-space: normal; touch-action: manipulation; }
+body.app-mobile .cat-rang .cat-poignee-titre { flex: 0 1 auto; min-width: 0; font-size: 11.5px; line-height: 1.15; text-align: center; overflow-wrap: anywhere; }
+body.app-mobile .cat-rang .cat-toutes { padding-bottom: 6px; }
+body.app-mobile .cat-rang .cat-poignee .cat-fleche { position: absolute; bottom: 2px; inset-inline-end: 5px; width: 15px; height: 15px; margin: 0; }
+@media (min-width: 600px) {
+    body.app-mobile .cat-rang { gap: 12px; }
+    body.app-mobile .cat-rang .cat-poignee { min-height: 70px; padding: 10px 14px 18px; }
+    body.app-mobile .cat-rang .cat-toutes { padding-bottom: 10px; }
+    body.app-mobile .cat-rang .cat-poignee-titre { font-size: 16px; }
+    body.app-mobile .cat-rang .cat-poignee .cat-fleche { width: 24px; height: 24px; bottom: 3px; inset-inline-end: 8px; }
+}
+
+/* 5. Photos des annonces : étiquette de (sous-)catégorie et animation */
+.carte-annonce .photo-cat { position: absolute; inset-inline-start: 6px; bottom: 6px; z-index: 3; max-width: calc(100% - 104px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; pointer-events: none;
+    padding: 3px 9px; border-radius: 10px; background: linear-gradient(90deg, #ea580c, #f59e0b); color: #fff; font-size: 11px; font-weight: 700; line-height: 15px; box-shadow: 0 3px 8px rgba(0, 0, 0, .3); }
+.carte-annonce .carrousel-container:has(video) .photo-cat { bottom: 48px; }
+body .rail .carte-annonce .carrousel-container { position: relative; overflow: hidden; }
+body .rail .carte-annonce { transition: transform .25s, box-shadow .25s; animation: carte-entree .5s ease both; }
+body .rail .carte-annonce:active { transform: scale(.98); }
+@media (hover: hover) { body .rail .carte-annonce:hover { transform: translateY(-3px); box-shadow: 0 14px 26px -14px rgba(13, 59, 102, .55); } }
+.carte-annonce img.carrousel-media { animation: photo-zoom 8s ease-in-out infinite alternate; }
+@keyframes photo-zoom { from { transform: scale(1); } to { transform: scale(1.09); } }
+@keyframes carte-entree { from { opacity: 0; translate: 0 12px; } to { opacity: 1; translate: 0 0; } }
+@media (max-width: 600px) { body .rail .carte-annonce .carrousel-container { height: 124px; min-height: 124px; } }
+@media (prefers-reduced-motion: reduce) { body .rail .carte-annonce, .carte-annonce img.carrousel-media { animation: none; transition: none; } }
+
+/* 6. Barre du bas supprimée (le cœur « favoris » n'a plus de page associée) */
+body.app-mobile { padding-bottom: 0; }
+body.app-mobile .btn-coeur { display: none; }
+
+/* 7. Déconnexion dans le menu */
+.menu-site .menu-deconnexion { color: #dc2626; font-weight: 700; }
+.menu-site .menu-deconnexion[hidden] { display: none; }
+
+/* Glissement : l'annonce regardée se place au centre de l'écran */
+body .rail { scroll-snap-type: x mandatory; overscroll-behavior-x: contain; }
+body .rail .carte-annonce { scroll-snap-align: center; scroll-snap-stop: always; }
+@media (max-width: 600px) {
+    body .rail { padding-inline: calc(50% - min(39vw, 150px)); }
+    body .rail::after { content: none; }
+    body .rail .carte-annonce { flex-basis: min(78vw, 300px); width: min(78vw, 300px); }
+}
+
+body.app-mobile .cat-rang .cat-poignee .cat-fleche { top: auto; }
+@media (max-width: 480px) {
+    body.app-mobile .header-container { padding: 0 82px 0 54px; }
+    body.app-mobile .brand-logo { width: 40px; height: 40px; }
+    body.app-mobile .brand-title { font-size: 25px; }
+    body.app-mobile .brand-tagline { font-size: 10.5px; }
+    body.app-mobile #champ-recherche { font-size: 13px; text-overflow: ellipsis; }
+}
+
+@media (min-width: 601px) and (max-width: 1100px) {
+    body .rail { padding-inline: calc(50% - 150px); }
+    body .rail::after { content: none; }
+    body .rail .carte-annonce { flex-basis: 300px; width: 300px; }
+}
